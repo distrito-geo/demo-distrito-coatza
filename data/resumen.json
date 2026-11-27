@@ -1,0 +1,26 @@
+{
+ "ha": 3942,
+ "pob": 52875,
+ "viv": 23134,
+ "desh": 4915,
+ "manzanas": 723,
+ "negocios": 5126,
+ "cats": {
+  "comercio": 2159,
+  "otros": 916,
+  "alimentos": 726,
+  "industria": 429,
+  "profesional": 378,
+  "salud": 314,
+  "educacion": 143,
+  "gobierno": 61
+ },
+ "verde_ha": 29.5,
+ "verde_m2_hab": 5.6,
+ "pob_lejos_parque": 21514,
+ "denue_fecha": "2026-11",
+ "centro": {
+  "pob": 1185,
+  "negocios": 854
+ }
+}

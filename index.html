@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Distrito Coatza · Diagnóstico territorial (vista previa) · Distrito Geo</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap">
+<style>
+/* Vista previa privada para Coatza Regenera 2026. Estilo nocturno de Distrito Geo: fondo tinta, acento agua y oro. */
+:root{color-scheme:dark;--bg:#070f17;--panel:rgba(12,24,36,.9);--ink:#E8F1EE;--soft:#9fb3b5;--line:rgba(140,190,190,.2);
+  --agua:#5FB3B3;--oro:#E2B84B;--rosa:#ff6f91;--verde:#7ccf8a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Montserrat,system-ui,sans-serif}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+.mapa{position:relative;height:100svh;min-height:600px;overflow:hidden}
+#deck{position:absolute;inset:0}
+.mapa::before{content:"";position:absolute;inset:0 auto 0 0;width:min(560px,70%);background:linear-gradient(90deg,rgba(7,15,23,.95),rgba(7,15,23,.6) 70%,transparent);pointer-events:none;z-index:1}
+.cabeza,.ficha,.leyenda,.cifras-top{z-index:2}
+.cabeza{position:absolute;left:max(2.5vw,14px);top:max(2.5vh,14px);width:min(430px,calc(100% - 28px));display:flex;flex-direction:column;gap:11px;max-height:calc(100svh - 40px);overflow:auto;padding-right:4px}
+.logo{height:26px;width:auto;align-self:flex-start}
+.etq{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--agua);text-transform:uppercase}
+.cabeza h1{font-size:clamp(26px,3.4vw,38px)}
+.cabeza h1 b{color:var(--oro)}
+.cabeza p{margin:0;color:var(--soft);font-size:14px}
+.fila{display:flex;flex-wrap:wrap;gap:6px}
+.pill{min-height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:700;font-size:13px}
+.pill[aria-pressed=true]{background:var(--agua);color:#062020;border-color:var(--agua)}
+.chip{min-height:30px;padding:0 10px;border-radius:15px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chip[aria-pressed=false]{opacity:.42}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--soft)}
+.panel h3{font-size:14px;color:var(--ink);margin-bottom:6px}
+.peso{display:grid;grid-template-columns:150px 1fr 34px;align-items:center;gap:8px;margin:4px 0}
+.peso input{accent-color:var(--oro);width:100%}
+.peso b{color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.top{margin:8px 0 0;padding:0;list-style:none}
+.top li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--line);cursor:pointer}
+.top li span:last-child{color:var(--oro);font-weight:700}
+.cifras-top{position:absolute;right:max(2.5vw,14px);top:max(2.5vh,14px);display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:min(760px,58%)}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:118px}
+.kpi b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.kpi span{font-size:11.5px;color:var(--soft)}
+.ficha{position:absolute;right:max(2.5vw,14px);bottom:max(3vh,14px);width:min(360px,calc(100% - 28px));max-height:60svh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.ficha h3{font-size:18px}
+.ficha .sub{color:var(--soft);font-size:12.5px;margin:2px 0 10px}
+.ficha dl{display:grid;grid-template-columns:1fr auto;gap:3px 12px;margin:0;font-size:13.5px}
+.ficha dt{color:var(--soft)} .ficha dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.ficha .vacia{color:var(--soft);margin:0;font-size:13.5px}
+.barra{height:8px;border-radius:4px;background:#1a2a36;overflow:hidden;margin:10px 0 2px}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--agua),var(--oro))}
+.cerrar{float:right;width:30px;height:30px;border-radius:15px;border:1px solid var(--line);background:#0b1824;cursor:pointer;margin:-4px -6px 0 8px}
+.leyenda{position:absolute;left:max(2.5vw,14px);bottom:max(3vh,14px);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-size:12px;color:var(--soft);max-width:330px}
+.grad{height:9px;border-radius:5px;margin:5px 0 2px;width:220px}
+.leyenda .ends{display:flex;justify-content:space-between;width:220px}
+.marca{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;font-size:11px;color:var(--soft);background:rgba(7,15,23,.7);padding:4px 10px;border-radius:10px;white-space:nowrap}
+.band{padding:48px max(5vw,16px);max-width:1180px;margin:0 auto}
+.band h2{font-size:28px;margin-bottom:16px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:26px}
+.cols h3{font-size:16px;margin-bottom:6px;color:var(--oro)}
+.cols p{color:var(--soft);font-size:14px;margin:0}
+footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:var(--soft);font-size:12.5px;padding-top:30px;border-top:1px solid var(--line);margin-top:30px}
+footer img{height:26px}
+@media(max-width:820px){
+  .mapa::before{width:100%;background:linear-gradient(rgba(7,15,23,.95),rgba(7,15,23,.4) 60%,transparent)}
+  .cifras-top,.leyenda{display:none}
+  .cabeza p{display:none}
+  .ficha{left:12px;right:12px;width:auto;max-height:42svh}
+}
+</style>
+</head>
+<body>
+<section class="mapa" aria-label="Mapa del polígono Distrito Coatza">
+  <div id="deck"></div>
+  <div class="cabeza">
+    <img class="logo" src="logo.png" alt="Distrito Geo">
+    <div class="etq">Vista previa · Coatza Regenera 2026</div>
+    <h1>Distrito Coatza, <b>en datos</b></h1>
+    <p>Un primer vistazo al polígono con datos oficiales: quién vive, dónde está la actividad económica, qué tan cerca hay un parque y dónde podría empezar la regeneración.</p>
+    <div class="fila" role="group" aria-label="Capa">
+      <button class="pill" data-m="pob" aria-pressed="true">Población 3D</button>
+      <button class="pill" data-m="neg" aria-pressed="false">Comercio y servicios</button>
+      <button class="pill" data-m="par" aria-pressed="false">Parques</button>
+      <button class="pill" data-m="opo" aria-pressed="false">Zonas de oportunidad</button>
+    </div>
+    <div class="fila">
+      <button class="chip" id="irCentro">◎ Ir al centro histórico</button>
+      <button class="chip" id="irTodo">⤢ Ver todo el polígono</button>
+    </div>
+    <div class="panel" id="opciones"></div>
+  </div>
+  <div class="cifras-top" id="kpis"></div>
+  <div class="leyenda" id="leyenda"></div>
+  <aside class="ficha" id="ficha" aria-live="polite"><p class="vacia">Toca una manzana para ver su ficha.</p></aside>
+  <div class="marca">Vista previa privada · Distrito Geo · no difundir</div>
+</section>
+
+<section class="band">
+  <h2>De dónde salen los datos</h2>
+  <div class="cols">
+    <div><h3>Población y vivienda</h3><p>Censo de Población y Vivienda 2020 (INEGI), por manzana, sobre las manzanas del Marco Geoestadístico 2020. La altura de cada manzana es su densidad de población.</p></div>
+    <div><h3>Comercio y servicios</h3><p id="fDenue">Directorio Estadístico Nacional de Unidades Económicas (DENUE, INEGI). Cada punto es un establecimiento, agrupado por sector SCIAN.</p></div>
+    <div><h3>Parques</h3><p>Áreas verdes y deportivas de OpenStreetMap, medidas en línea recta desde cada manzana. En el estudio completo se revisan y completan con imágenes satelitales y con el trabajo de campo.</p></div>
+    <div><h3>Zonas de oportunidad</h3><p>Índice preliminar que combina actividad económica, servicios profesionales, vivienda deshabitada, déficit de áreas verdes y equipamiento cercano. Puedes mover los pesos: el estudio completo los define con el Colegio.</p></div>
+  </div>
+  <footer><img src="logo.png" alt="Distrito Geo"><span>Elaborado por Distrito Geo para el Colegio de Arquitectos del Sur de Veracruz · Vista previa del diagnóstico territorial, no es el entregable final.</span></footer>
+</section>
+
+<script src="https://unpkg.com/deck.gl@9.1.14/dist.min.js"></script>
+<script>
+const {Deck, PolygonLayer, PathLayer, ScatterplotLayer, FlyToInterpolator} = deck;
+const $ = s => document.querySelector(s);
+const fmt = n => n == null ? "—" : Math.round(n).toLocaleString("es-MX");
+const pct = n => n == null ? "—" : (n * 100).toFixed(1) + " %";
+const CATS = {comercio:["Comercio",[95,179,179]], alimentos:["Alimentos y bebidas",[226,184,75]], profesional:["Servicios profesionales y TI",[255,111,145]],
+  educacion:["Educación",[124,207,138]], salud:["Salud",[120,170,255]], industria:["Industria y transporte",[190,140,255]],
+  gobierno:["Gobierno",[255,255,255]], otros:["Otros servicios",[110,130,140]]};
+const PESOS = [["Actividad económica",1],["Servicios profesionales",1],["Vivienda deshabitada",1],["Falta de parques",1],["Equipamiento cercano",1]];
+let modo = "pob", sel = null, catOn = Object.fromEntries(Object.keys(CATS).map(k => [k, true]));
+let D = {}, vista;
+
+function rampa(t, stops){ t = Math.max(0, Math.min(1, t)); const n = stops.length - 1, i = Math.min(n - 1, Math.floor(t * n)), f = t * n - i;
+  return stops[i].map((a, j) => Math.round(a + (stops[i + 1][j] - a) * f)); }
+const R_POB = [[22,52,66],[44,120,130],[95,179,179],[226,184,75],[255,240,200]];
+const R_PAR = [[124,207,138],[200,210,120],[226,184,75],[255,111,145]];
+const R_OPO = [[24,40,52],[44,110,120],[95,179,179],[226,184,75],[255,236,170]];
+
+Promise.all(["manzanas","negocios","verde","agua","calles","limites","resumen"].map(f => fetch("data/" + f + ".json").then(r => r.json())))
+.then(([mz, neg, verde, agua, calles, lim, res]) => {
+  D = {mz, neg, verde, agua, calles, lim, res};
+  const xs = lim.poligono.map(p => p[0]), ys = lim.poligono.map(p => p[1]);
+  vista = {longitude:(Math.min(...xs) + Math.max(...xs)) / 2 - 0.006, latitude:(Math.min(...ys) + Math.max(...ys)) / 2, zoom:12.6, pitch:50, bearing:-18};
+  kpis(); opciones(); dibujar(); leyenda();
+  $("#fDenue").textContent += " Edición " + res.denue_fecha + ".";
+});
+
+const gl = new Deck({parent: $("#deck"), controller: true, initialViewState: {longitude:-94.41, latitude:18.13, zoom:12, pitch:45},
+  getTooltip: ({object, layer}) => layer && layer.id === "neg" && object ? {html: `<b>${object[4]}</b><br>${object[5]}`, style:{background:"#0c1824",color:"#E8F1EE",fontFamily:"Montserrat",fontSize:"12px",borderRadius:"8px"}} : null,
+  onClick: ({object, layer}) => { if (layer && (layer.id === "mz" || layer.id === "mz0") && object) { sel = object; ficha(); dibujar(); } }});
+
+function volar(v){ gl.setProps({initialViewState: {...v, transitionDuration: 1800, transitionInterpolator: new FlyToInterpolator()}}); }
+$("#irTodo").onclick = () => volar(vista);
+$("#irCentro").onclick = () => { const c = D.lim.centro; volar({longitude: c.reduce((a, p) => a + p[0], 0) / c.length, latitude: c.reduce((a, p) => a + p[1], 0) / c.length, zoom: 15.4, pitch: 50, bearing: -25}); };
+document.querySelectorAll(".pill").forEach(b => b.onclick = () => { modo = b.dataset.m;
+  document.querySelectorAll(".pill").forEach(x => x.setAttribute("aria-pressed", x === b)); opciones(); dibujar(); leyenda(); });
+
+function indice(m){ if (!m.k || m.k[0] == null) return null; let s = 0, w = 0;
+  PESOS.forEach((p, i) => { if (m.k[i] != null) { s += p[1] * m.k[i]; w += p[1]; } }); return w ? s / w : null; }
+
+function opciones(){
+  const o = $("#opciones");
+  if (modo === "pob") o.innerHTML = `<h3>Población 3D</h3>Altura y color: habitantes por hectárea en cada manzana (Censo 2020). Toca una manzana para ver sus datos.`;
+  if (modo === "neg") { o.innerHTML = `<h3>${fmt(D.neg.length)} establecimientos</h3><div class="fila" id="cats"></div>`;
+    Object.entries(CATS).forEach(([k, [n, c]]) => { const b = document.createElement("button"); b.className = "chip"; b.setAttribute("aria-pressed", catOn[k]);
+      b.innerHTML = `<i style="background:rgb(${c})"></i>${n} <span style="opacity:.6">${fmt(D.res.cats[k] || 0)}</span>`;
+      b.onclick = () => { catOn[k] = !catOn[k]; b.setAttribute("aria-pressed", catOn[k]); dibujar(); }; $("#cats").appendChild(b); }); }
+  if (modo === "par") o.innerHTML = `<h3>¿Hay un parque cerca?</h3>Color de cada manzana según su distancia en línea recta al área verde o deportiva más cercana. <b style="color:var(--ink)">${fmt(D.res.pob_lejos_parque)}</b> personas viven a más de 400 m (unos 5 minutos a pie).`;
+  if (modo === "opo") { o.innerHTML = `<h3>Zonas de oportunidad (preliminar)</h3>Mueve los pesos y mira cómo cambia el mapa.<div id="pesos"></div><ul class="top" id="top"></ul>`;
+    PESOS.forEach((p, i) => { const d = document.createElement("label"); d.className = "peso";
+      d.innerHTML = `<span>${p[0]}</span><input type="range" min="0" max="3" step="1" value="${p[1]}"><b>${p[1]}</b>`;
+      d.querySelector("input").oninput = e => { p[1] = +e.target.value; d.querySelector("b").textContent = p[1]; dibujar(); topLista(); };
+      $("#pesos").appendChild(d); }); topLista(); }
+}
+
+function topLista(){
+  const t = D.mz.filter(m => m.pob > 0).map(m => [m, indice(m)]).filter(x => x[1] != null).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  $("#top").innerHTML = t.map(([m, v], i) => `<li data-i="${D.mz.indexOf(m)}"><span>${i + 1}. ${m.col || m.loc || "Manzana"}</span><span>${(v * 100).toFixed(0)}</span></li>`).join("");
+  $("#top").querySelectorAll("li").forEach(li => li.onclick = () => { sel = D.mz[+li.dataset.i];
+    const c = sel.c; volar({longitude: c[0][0], latitude: c[0][1], zoom: 15.8, pitch: 50, bearing: -20}); ficha(); dibujar(); });
+}
+
+function kpis(){ const r = D.res;
+  $("#kpis").innerHTML = [[fmt(r.ha) + " ha", "polígono de estudio"], [fmt(r.pob), "habitantes (2020)"], [fmt(r.desh), "viviendas deshabitadas"],
+    [fmt(r.negocios), "establecimientos"], [r.verde_m2_hab + " m²", "de área verde por habitante*"]]
+    .map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join(""); }
+
+function leyenda(){
+  const L = $("#leyenda"); const g = s => `linear-gradient(90deg,${s.map(c => `rgb(${c})`).join(",")})`;
+  if (modo === "pob") L.innerHTML = `Habitantes por hectárea<div class="grad" style="background:${g(R_POB)}"></div><div class="ends"><span>0</span><span>300+</span></div>`;
+  if (modo === "neg") L.innerHTML = `Cada punto es un establecimiento del DENUE. Pasa el cursor para ver su nombre.`;
+  if (modo === "par") L.innerHTML = `Distancia al parque más cercano<div class="grad" style="background:${g(R_PAR)}"></div><div class="ends"><span>0 m</span><span>1 km+</span></div><span style="color:#7ccf8a">■</span> áreas verdes y deportivas (OSM)`;
+  if (modo === "opo") L.innerHTML = `Índice de oportunidad (0–100)<div class="grad" style="background:${g(R_OPO)}"></div><div class="ends"><span>bajo</span><span>alto</span></div>`;
+  L.innerHTML += `<div style="margin-top:6px"><span style="color:var(--oro)">━</span> polígono · <span style="color:#ff6f91">┅</span> centro histórico (aprox.)</div>`;
+}
+
+function ficha(){
+  const m = sel; if (!m) return; const v = indice(m);
+  $("#ficha").innerHTML = `<button class="cerrar" aria-label="Cerrar">×</button><h3>${m.col || m.loc || "Manzana"}</h3><div class="sub">${m.loc} · manzana ${m.id}</div>
+  <dl><dt>Habitantes</dt><dd>${fmt(m.pob)}</dd><dt>Densidad</dt><dd>${fmt(m.dens)} hab/ha</dd><dt>Viviendas</dt><dd>${fmt(m.viv)}</dd>
+  <dt>Deshabitadas</dt><dd>${pct(m.desh)}</dd><dt>Niñas y niños (0–14)</dt><dd>${pct(m.ninos)}</dd><dt>Personas de 65 y más</dt><dd>${pct(m.may)}</dd>
+  <dt>Años de escolaridad</dt><dd>${m.esc ?? "—"}</dd><dt>Parque más cercano</dt><dd>${fmt(m.dpar)} m</dd>
+  <dt>Negocios a 400 m</dt><dd>${fmt(m.neg)}</dd><dt>Serv. profesionales a 400 m</dt><dd>${fmt(m.prof)}</dd><dt>Escuelas, salud y gobierno a 800 m</dt><dd>${fmt(m.equ)}</dd></dl>
+  ${v != null ? `<div class="barra"><i style="width:${v * 100}%"></i></div><div class="sub">Índice de oportunidad: <b style="color:var(--oro)">${(v * 100).toFixed(0)}</b> / 100</div>` : ""}
+  <div class="sub">Datos ocultos por INEGI en manzanas pequeñas aparecen como «—».</div>`;
+  $("#ficha .cerrar").onclick = () => { sel = null; $("#ficha").innerHTML = `<p class="vacia">Toca una manzana para ver su ficha.</p>`; dibujar(); };
+}
+
+function dibujar(){
+  if (!D.mz) return;
+  const color = m => {
+    if (modo === "pob") return m.pob > 0 ? rampa(Math.sqrt(m.dens / 300), R_POB) : [30, 42, 52];
+    if (modo === "par") return m.pob > 0 ? rampa((m.dpar || 0) / 1000, R_PAR) : [30, 42, 52];
+    if (modo === "opo") { const v = indice(m); return v == null ? [30, 42, 52] : rampa(v, R_OPO); }
+    return [34, 50, 62];
+  };
+  const alto = m => modo === "pob" ? Math.min(m.dens || 0, 400) * 0.7 : modo === "opo" ? (indice(m) || 0) ** 3 * 90 : 4;
+  const capas = [
+    new PolygonLayer({id:"agua", data:D.agua, getPolygon:d => d.c, getFillColor:[18,52,78], stroked:false}),
+    new PathLayer({id:"calles", data:D.calles, getPath:d => d[1], getColor:d => d[0] < 2 ? [120,150,160,150] : [70,95,110,110], getWidth:d => [9,6,4,2][d[0]], widthUnits:"meters", widthMinPixels:0.5}),
+    new PolygonLayer({id:"mz0", data:D.mz.filter(m => !(m.pob > 0)), getPolygon:d => d.c, getFillColor:m => m === sel ? [255,255,255] : [30,42,52], pickable:true,
+      updateTriggers:{getFillColor:[sel]}}),
+    new PolygonLayer({id:"verde", data:D.verde, getPolygon:d => d.c, getFillColor:d => d.kind === "playa" ? [120,110,80,120] : [124,207,138, modo === "par" ? 200 : 70], stroked:false}),
+    new PolygonLayer({id:"mz", data:D.mz.filter(m => m.pob > 0), getPolygon:d => d.c, extruded: modo === "pob" || modo === "opo", getElevation:alto, getFillColor:m => m === sel ? [255,255,255] : color(m),
+      opacity: modo === "neg" ? 0.5 : 0.92, pickable:true, wireframe:false, material:{ambient:.55, diffuse:.6, shininess:20},
+      updateTriggers:{getFillColor:[modo, sel, PESOS.map(p => p[1]).join()], getElevation:[modo, PESOS.map(p => p[1]).join()]}, transitions:{getElevation:600, getFillColor:400}}),
+    new PathLayer({id:"pol", data:[D.lim.poligono], getPath:d => d, getColor:[226,184,75], getWidth:3, widthUnits:"pixels"}),
+    new PathLayer({id:"cen", data:[D.lim.centro], getPath:d => d, getColor:[255,111,145], getWidth:2.5, widthUnits:"pixels", getDashArray:[4,3]}),
+  ];
+  if (modo === "neg") capas.push(new ScatterplotLayer({id:"neg", data:D.neg.filter(n => catOn[n[2]]), getPosition:n => [n[0], n[1]],
+    getFillColor:n => [...CATS[n[2]][1], 220], getRadius:n => 6 + Math.sqrt(n[3]) * 2.2, radiusUnits:"meters", radiusMinPixels:1.6, pickable:true,
+    updateTriggers:{getFillColor:JSON.stringify(catOn)}}));
+  gl.setProps({layers: capas});
+  if (vista && !gl._inicial) { gl._inicial = true; gl.setProps({initialViewState: vista}); }
+}
+</script>
+</body>
+</html>
