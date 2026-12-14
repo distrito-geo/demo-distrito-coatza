@@ -20,7 +20,596 @@
  "pob_lejos_parque": 21514,
  "denue_fecha": "2026-11",
  "centro": {
-  "pob": 1185,
-  "negocios": 854
+  "pob": 392,
+  "negocios": 536
+ },
+ "pob_interv": 392,
+ "desh_interv_pct": 17.0,
+ "desh_pct": 21.0,
+ "innov_poligono": 576,
+ "indice": {
+  "poligono": 49.6,
+  "intervencion": 58.0,
+  "cortes": [
+   38.1,
+   45.7,
+   52.4,
+   63.2
+  ],
+  "sub_interv": [
+   48.4,
+   42.6,
+   88.5,
+   65.3,
+   45.2
+  ],
+  "sub_poligono": [
+   48.1,
+   50.2,
+   51.5,
+   51.0,
+   47.3
+  ]
+ },
+ "seguridad": {
+  "total": 4272,
+  "meses": [
+   312,
+   416,
+   469,
+   418,
+   459,
+   412,
+   394,
+   453,
+   506,
+   433
+  ],
+  "tasa": 1743,
+  "tasa_ver": 1076,
+  "robos": [
+   [
+    "Robo a negocio",
+    234
+   ],
+   [
+    "Robo a transeúnte en vía pública",
+    123
+   ],
+   [
+    "Robo a casa habitación",
+    88
+   ]
+  ]
+ },
+ "escalas": {
+  "municipio": {
+   "nombre": "Municipio",
+   "ha": 31185,
+   "manzanas": 4549,
+   "pob": 310698,
+   "dens": 10,
+   "viv": 132369,
+   "desh_pct": 22.493937,
+   "ninos_pct": 21.911953,
+   "may_pct": 8.809519,
+   "esc": 10.34,
+   "derecho_pct": 78.073563,
+   "auto_pct": 35.575478,
+   "internet_pct": 61.051573,
+   "cambio_pct": 1.781432,
+   "cambio_nota": "totales del municipio",
+   "marg_alta_pct": 8.313261,
+   "negocios": 16386,
+   "negocios_ha": 0.525441,
+   "comercio_pct": 40.382033,
+   "innovacion": 1418,
+   "hospedaje": 84,
+   "restaurantes": 2334,
+   "bares": 94,
+   "empleo_turismo": 11166,
+   "accesos_agua": 48,
+   "terminales": 14,
+   "pob_agua_800_pct": 10.630579,
+   "pob_terminal_800_pct": 11.352206,
+   "gastronomia_ha": 0.077857,
+   "ha_mun_pct": 100.0,
+   "pob_mun_pct": 100.0,
+   "negocios_mun_pct": 100.0,
+   "innovacion_mun_pct": 100.0,
+   "hospedaje_mun_pct": 100.0,
+   "restaurantes_mun_pct": 100.0,
+   "indice": null
+  },
+  "poligono": {
+   "nombre": "Polígono Distrito Coatza",
+   "ha": 3942,
+   "manzanas": 723,
+   "pob": 52875,
+   "dens": 13,
+   "viv": 23134,
+   "desh_pct": 21.245785,
+   "ninos_pct": 19.071395,
+   "may_pct": 13.382506,
+   "esc": 10.176498,
+   "derecho_pct": 79.179196,
+   "auto_pct": 33.408029,
+   "internet_pct": 66.252641,
+   "cambio_pct": -14.307516,
+   "marg_alta_pct": 10.967376,
+   "negocios": 5126,
+   "negocios_ha": 1.300325,
+   "comercio_pct": 42.118611,
+   "innovacion": 576,
+   "hospedaje": 33,
+   "restaurantes": 650,
+   "bares": 40,
+   "empleo_turismo": 3324,
+   "accesos_agua": 42,
+   "terminales": 12,
+   "pob_agua_800_pct": 36.108661,
+   "pob_terminal_800_pct": 45.257835,
+   "gastronomia_ha": 0.175034,
+   "ha_mun_pct": 12.341077,
+   "pob_mun_pct": 17.018133,
+   "negocios_mun_pct": 31.282802,
+   "innovacion_mun_pct": 40.620592,
+   "hospedaje_mun_pct": 39.285714,
+   "restaurantes_mun_pct": 27.849186,
+   "indice": 49.6
+  },
+  "accion": {
+   "nombre": "Polígono de acción",
+   "ha": 13,
+   "manzanas": 13,
+   "pob": 392,
+   "dens": 30,
+   "viv": 168,
+   "desh_pct": 16.666667,
+   "ninos_pct": 14.795918,
+   "may_pct": 14.030612,
+   "esc": 10.018071,
+   "derecho_pct": 60.204082,
+   "auto_pct": 26.530612,
+   "internet_pct": 77.55102,
+   "cambio_pct": 0.771208,
+   "marg_alta_pct": 0.0,
+   "negocios": 536,
+   "negocios_ha": 41.366935,
+   "comercio_pct": 67.537313,
+   "innovacion": 23,
+   "hospedaje": 9,
+   "restaurantes": 59,
+   "bares": 2,
+   "empleo_turismo": 372,
+   "accesos_agua": 8,
+   "terminales": 2,
+   "pob_agua_800_pct": 100.0,
+   "pob_terminal_800_pct": 100.0,
+   "gastronomia_ha": 4.707804,
+   "ha_mun_pct": 0.041549,
+   "pob_mun_pct": 0.126168,
+   "negocios_mun_pct": 3.271085,
+   "innovacion_mun_pct": 1.622003,
+   "hospedaje_mun_pct": 10.714286,
+   "restaurantes_mun_pct": 2.527849,
+   "indice": 58.0
+  },
+  "poligono_en_municipio_pct": 98.0,
+  "poligono_del_municipio_pct": 12.3,
+  "filas": [
+   [
+    "Superficie",
+    "ha",
+    "ha"
+   ],
+   [
+    "Habitantes 2020",
+    "pob",
+    ""
+   ],
+   [
+    "Densidad",
+    "dens",
+    "hab/ha"
+   ],
+   [
+    "Cambio de población 2010–2020",
+    "cambio_pct",
+    "%"
+   ],
+   [
+    "Viviendas",
+    "viv",
+    ""
+   ],
+   [
+    "Viviendas deshabitadas",
+    "desh_pct",
+    "%"
+   ],
+   [
+    "Niñas y niños (0 a 14 años)",
+    "ninos_pct",
+    "%"
+   ],
+   [
+    "Personas de 65 años o más",
+    "may_pct",
+    "%"
+   ],
+   [
+    "Escolaridad promedio",
+    "esc",
+    "años"
+   ],
+   [
+    "Con servicio de salud (derechohabiencia)",
+    "derecho_pct",
+    "%"
+   ],
+   [
+    "Viviendas con automóvil",
+    "auto_pct",
+    "%"
+   ],
+   [
+    "Viviendas con internet",
+    "internet_pct",
+    "%"
+   ],
+   [
+    "Población en AGEB de marginación alta o muy alta",
+    "marg_alta_pct",
+    "%"
+   ],
+   [
+    "Negocios (DENUE)",
+    "negocios",
+    ""
+   ],
+   [
+    "Negocios por hectárea",
+    "negocios_ha",
+    ""
+   ],
+   [
+    "Comercio entre los negocios",
+    "comercio_pct",
+    "%"
+   ],
+   [
+    "Unidades de innovación",
+    "innovacion",
+    ""
+   ],
+   [
+    "Índice de oportunidad (0–100)",
+    "indice",
+    ""
+   ],
+   [
+    "Parte de la superficie del municipio",
+    "ha_mun_pct",
+    "%"
+   ],
+   [
+    "Parte de la población del municipio",
+    "pob_mun_pct",
+    "%"
+   ],
+   [
+    "Parte de los negocios del municipio",
+    "negocios_mun_pct",
+    "%"
+   ],
+   [
+    "Parte de las unidades de innovación del municipio",
+    "innovacion_mun_pct",
+    "%"
+   ],
+   [
+    "Hoteles y hospedaje",
+    "hospedaje",
+    ""
+   ],
+   [
+    "Restaurantes y cafeterías",
+    "restaurantes",
+    ""
+   ],
+   [
+    "Bares y centros nocturnos",
+    "bares",
+    ""
+   ],
+   [
+    "Restaurantes y bares por hectárea",
+    "gastronomia_ha",
+    ""
+   ],
+   [
+    "Empleo estimado en hospedaje y alimentos",
+    "empleo_turismo",
+    "personas"
+   ],
+   [
+    "Parte del hospedaje del municipio",
+    "hospedaje_mun_pct",
+    "%"
+   ],
+   [
+    "Parte de los restaurantes del municipio",
+    "restaurantes_mun_pct",
+    "%"
+   ],
+   [
+    "Accesos al agua (muelles, pasos de lanchas, escalinatas, playas)",
+    "accesos_agua",
+    ""
+   ],
+   [
+    "Terminales de autobús, embarcaderos y estaciones",
+    "terminales",
+    ""
+   ],
+   [
+    "Población a 800 m o menos de un acceso al agua",
+    "pob_agua_800_pct",
+    "%"
+   ],
+   [
+    "Población a 800 m o menos de una terminal o embarcadero",
+    "pob_terminal_800_pct",
+    "%"
+   ]
+  ]
+ },
+ "turismo_rio": {
+  "escalas": {
+   "municipio": {
+    "hospedaje": 84,
+    "restaurantes": 2334,
+    "bares": 94,
+    "cultura": 22,
+    "transporte_denue": 20,
+    "empleo_turismo": 11166,
+    "accesos_agua": 48,
+    "activos": 44,
+    "mercados": 7,
+    "terminales": 14,
+    "pob_agua_800_pct": 10.630578693119695,
+    "pob_terminal_800_pct": 11.352205633858816,
+    "pob_mercado_800_pct": 23.918719228144113,
+    "gastronomia_ha": 0.07785730507225336,
+    "hospedaje_mun_pct": 100.0,
+    "restaurantes_mun_pct": 100.0,
+    "empleo_turismo_mun_pct": 100.0
+   },
+   "poligono": {
+    "hospedaje": 33,
+    "restaurantes": 650,
+    "bares": 40,
+    "cultura": 9,
+    "transporte_denue": 14,
+    "empleo_turismo": 3324,
+    "accesos_agua": 42,
+    "activos": 13,
+    "mercados": 3,
+    "terminales": 12,
+    "pob_agua_800_pct": 36.10866113953078,
+    "pob_terminal_800_pct": 45.2578350091139,
+    "pob_mercado_800_pct": 40.791046823856846,
+    "gastronomia_ha": 0.17503403659026534,
+    "hospedaje_mun_pct": 39.285714285714285,
+    "restaurantes_mun_pct": 27.84918594687232,
+    "empleo_turismo_mun_pct": 29.768941429339066
+   },
+   "accion": {
+    "hospedaje": 9,
+    "restaurantes": 59,
+    "bares": 2,
+    "cultura": 0,
+    "transporte_denue": 0,
+    "empleo_turismo": 372,
+    "accesos_agua": 8,
+    "activos": 0,
+    "mercados": 0,
+    "terminales": 2,
+    "pob_agua_800_pct": 100.0,
+    "pob_terminal_800_pct": 100.0,
+    "pob_mercado_800_pct": 100.0,
+    "gastronomia_ha": 4.707804130771239,
+    "hospedaje_mun_pct": 10.714285714285714,
+    "restaurantes_mun_pct": 2.5278491859468724,
+    "empleo_turismo_mun_pct": 3.3315421816227833
+   }
+  },
+  "corazon_300m": {
+   "accesos_agua": [
+    [
+     "Paso de lanchas Coatza",
+     "Paso de lanchas o embarcadero"
+    ],
+    [
+     "Atracadero de Transbordador",
+     "Paso de lanchas o embarcadero"
+    ]
+   ],
+   "activos": [
+    [
+     "Mercado 12 de Noviembre",
+     "Mercado"
+    ]
+   ],
+   "transporte": [
+    [
+     "Paso de lanchas Coatza",
+     "Paso de lanchas o embarcadero"
+    ],
+    [
+     "Atracadero de Transbordador",
+     "Paso de lanchas o embarcadero"
+    ]
+   ],
+   "hoteles": [
+    "Hotel Acuario",
+    "Hotel Brisas Del Rio",
+    "Hotel Coatza Inn",
+    "Hotel Cortaza",
+    "Hotel Del Rio",
+    "Hotel Edi Plaza Rio",
+    "Hotel Moreno",
+    "Hotel Oliden",
+    "Hotel River Palace",
+    "Hotel Rivera",
+    "Hotel Rivereño",
+    "Hotel San Antonio",
+    "Hotel Valgrande",
+    "Parque Inn Hotel Suites"
+   ],
+   "restaurantes_n": 129
+  },
+  "por_tipo": {
+   "accesos": [
+    {
+     "tipo": "Escollera",
+     "n": 4,
+     "poligono": 2,
+     "accion": 0
+    },
+    {
+     "tipo": "Faro",
+     "n": 3,
+     "poligono": 1,
+     "accion": 0
+    },
+    {
+     "tipo": "Muelle",
+     "n": 30,
+     "poligono": 28,
+     "accion": 6
+    },
+    {
+     "tipo": "Paso de lanchas o embarcadero",
+     "n": 10,
+     "poligono": 10,
+     "accion": 2
+    },
+    {
+     "tipo": "Playa",
+     "n": 7,
+     "poligono": 1,
+     "accion": 0
+    }
+   ],
+   "activos": [
+    {
+     "tipo": "Atractivo o mirador",
+     "n": 7,
+     "poligono": 2,
+     "accion": 0
+    },
+    {
+     "tipo": "Cine",
+     "n": 5,
+     "poligono": 0,
+     "accion": 0
+    },
+    {
+     "tipo": "Mercado",
+     "n": 7,
+     "poligono": 3,
+     "accion": 0
+    },
+    {
+     "tipo": "Monumento o sitio histórico",
+     "n": 12,
+     "poligono": 2,
+     "accion": 0
+    },
+    {
+     "tipo": "Museo o galería",
+     "n": 2,
+     "poligono": 1,
+     "accion": 0
+    },
+    {
+     "tipo": "Obra de arte urbana",
+     "n": 10,
+     "poligono": 4,
+     "accion": 0
+    },
+    {
+     "tipo": "Teatro o centro cultural",
+     "n": 3,
+     "poligono": 1,
+     "accion": 0
+    }
+   ],
+   "transporte": [
+    {
+     "tipo": "Estación",
+     "n": 1,
+     "poligono": 1,
+     "accion": 0
+    },
+    {
+     "tipo": "Paso de lanchas o embarcadero",
+     "n": 10,
+     "poligono": 10,
+     "accion": 2
+    },
+    {
+     "tipo": "Puerto",
+     "n": 2,
+     "poligono": 2,
+     "accion": 0
+    },
+    {
+     "tipo": "Terminal de autobuses",
+     "n": 3,
+     "poligono": 1,
+     "accion": 0
+    }
+   ],
+   "turismo": [
+    {
+     "categoria": "Bares y centros nocturnos",
+     "n": 94,
+     "poligono": 40,
+     "accion": 2,
+     "empleo": 454
+    },
+    {
+     "categoria": "Cultura y espectáculos",
+     "n": 22,
+     "poligono": 9,
+     "accion": 0,
+     "empleo": 142
+    },
+    {
+     "categoria": "Hospedaje",
+     "n": 84,
+     "poligono": 33,
+     "accion": 9,
+     "empleo": 953
+    },
+    {
+     "categoria": "Restaurantes y cafeterías",
+     "n": 2334,
+     "poligono": 650,
+     "accion": 59,
+     "empleo": 9759
+    },
+    {
+     "categoria": "Transporte de pasajeros y servicios portuarios",
+     "n": 20,
+     "poligono": 14,
+     "accion": 0,
+     "empleo": 616
+    }
+   ]
+  }
  }
 }
