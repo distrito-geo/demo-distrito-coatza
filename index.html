@@ -224,9 +224,7 @@ const {Deck, PolygonLayer, PathLayer, ScatterplotLayer, TextLayer, ColumnLayer, 
 const ESRI_KEY = "";
 const esri = srv => ESRI_KEY ? `https://ibasemaps-api.arcgis.com/arcgis/rest/services/${srv}/MapServer/tile/{z}/{y}/{x}?token=${ESRI_KEY}`
                              : `https://server.arcgisonline.com/ArcGIS/rest/services/${srv}/MapServer/tile/{z}/{y}/{x}`;
-// Sin clave, el satélite y los nombres de calles solo se ofrecen en local (el servicio público de Esri es para pruebas)
-const CON_ESRI = !!ESRI_KEY || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-if (!CON_ESRI) { document.getElementById("grupoFondo").hidden = true; document.getElementById("fuenteEsri").hidden = true; }
+// Sin clave se usa el servicio público de Esri; con la clave gratuita de ArcGIS Location Platform basta con pegarla arriba.
 const URL_SAT = esri("World_Imagery"), URL_NOM = esri("Reference/World_Transportation");   // nombres de calles (CARTO ya pide clave)
 const bitmap = extra => p => { const [[w, s], [e, n]] = p.tile.boundingBox;
   return new BitmapLayer(p, {data: null, image: p.data, bounds: [w, s, e, n], ...extra}); };

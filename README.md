@@ -26,7 +26,6 @@ y abrir http://localhost:8770
 ## Mapas base
 
 - **Satélite**: World Imagery de Esri. **Nombres de calles**: Reference/World_Transportation de Esri.
-- Mientras `ESRI_KEY` esté vacía, los botones de satélite y nombres de calles solo aparecen en local (localhost); en línea el visor usa solo el fondo oscuro.
-- Ambos usan la constante `ESRI_KEY` al inicio del `<script>` de `index.html`: una clave de ArcGIS Location Platform (plan gratis, uso comercial permitido). Sin clave se usa el servicio público de Esri, que es solo para pruebas locales.
+- Ambos usan la constante `ESRI_KEY` al inicio del `<script>` de `index.html`. Mientras esté vacía se usa el servicio público de Esri; para un uso más formal conviene pegar ahí una clave gratuita de ArcGIS Location Platform (restringida a este dominio).
 - La clave queda visible en el navegador: en el panel de ArcGIS, restringirla a los dominios donde se publique el visor.
 - La atribución aparece abajo al centro cuando una de las dos capas está encendida.
